@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospitalar · pacientes</title>
+    <!-- mismo css base que el index (minimalista) -->
+    <link rel="stylesheet" href="../pac.css">
+    <!-- css específico de la página (separado) -->
+    
+    <!-- fuentes y reset (consistencia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- estructura limpia: header con solo el regreso y logo sutil -->
+    <div class="page-pacientes">
+        <header class="nav-header">
+            <a href="../index.html" class="back-simple">
+                <span class="back-arrow">←</span>
+                <span>volver</span>
+            </a>
+            <div class="logo-mini">
+                <span>🏥</span>
+                <span>Hospital<span class="light">ar</span></span>
+            </div>
+        </header>
+
+        <!-- título principal: gestión de pacientes, minimal pero con carácter -->
+        <div class="titulo-seccion">
+            <h2>pacientes</h2>
+            <p class="subtitulo">administra la información · registra · busca</p>
+        </div>
+
+        <!-- contenido dividido en dos bloques: formulario + lista (sin tarjetas pesadas) -->
+        <div class="contenedor-panel">
+            <!-- zona formulario (estilo minimal) -->
+            <section class="panel registro">
+                <div class="panel-header">
+                    <span class="panel-icon">📝</span>
+                    <h3>registro nuevo</h3>
+                </div>
+
+                <form id="form-paciente" class="form-simple">
+                    <!-- NSS (único campo ancho) -->
+                    <div class="campo ancho">
+                        <label>
+                            <span class="etiqueta">🆔 NSS <span class="requerido">*</span></span>
+                            <input type="text" id="nss" required placeholder="10 dígitos" pattern="[0-9]{10}" maxlength="10">
+                            <span class="hint">10 dígitos numéricos</span>
+                        </label>
+                    </div>
+
+                    <!-- fila: nombre y apellidos -->
+                    <div class="fila-doble">
+                        <div class="campo">
+                            <label>
+                                <span class="etiqueta">👤 nombre <span class="requerido">*</span></span>
+                                <input type="text" id="nombre" required placeholder="Nombre">
+                            </label>
+                        </div>
+                        <div class="campo">
+                            <label>
+                                <span class="etiqueta">👥 apellidos <span class="requerido">*</span></span>
+                                <input type="text" id="apellidos" required placeholder="Apellidos">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- fila: fecha y teléfono -->
+                    <div class="fila-doble">
+                        <div class="campo">
+                            <label>
+                                <span class="etiqueta">🎂 fecha nacimiento <span class="requerido">*</span></span>
+                                <input type="date" id="fecha_nacimiento" required>
+                            </label>
+                        </div>
+                        <div class="campo">
+                            <label>
+                                <span class="etiqueta">📞 teléfono</span>
+                                <input type="tel" id="telefono" placeholder="123-456-7890">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- email (ancho completo) -->
+                    <div class="campo ancho">
+                        <label>
+                            <span class="etiqueta">📧 email</span>
+                            <input type="email" id="email" placeholder="correo@ejemplo.com">
+                        </label>
+                    </div>
+
+                    <!-- botones: minimal, sin fondos pesados -->
+                    <div class="acciones-form">
+                        <button type="reset" class="btn-secundario">
+                            <span>🔄</span> limpiar
+                        </button>
+                        <button type="submit" class="btn-principal">
+                            <span>💾</span> guardar paciente
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- zona lista / búsqueda -->
+            <section class="panel lista">
+                <div class="panel-header">
+                    <span class="panel-icon">🔍</span>
+                    <h3>búsqueda y listado</h3>
+                </div>
+
+                <!-- buscador compacto -->
+                <div class="buscador-compacto">
+                    <div class="busqueda-input">
+                        <span class="buscar-icon">🔍</span>
+                        <input type="text" id="buscar-paciente" placeholder="nombre, apellidos o NSS...">
+                        <button onclick="buscarPacientes()" class="btn-buscar">buscar →</button>
+                    </div>
+                    <button onclick="cargarPacientes()" class="btn-ver-todos">
+                        👁️ ver todos
+                    </button>
+                </div>
+
+                <!-- cabecera de tabla minimal (con total) -->
+                <div class="tabla-mini-header">
+                    <span class="tabla-titulo">📋 registros</span>
+                    <span class="contador" id="total-pacientes">0</span>
+                </div>
+
+                <!-- tabla simple, sin bordes excesivos -->
+                <div class="tabla-wrapper">
+                    <table class="tabla-pacientes">
+                        <thead>
+                            <tr>
+                                <th>NSS</th>
+                                <th>nombre completo</th>
+                                <th>fecha nac.</th>
+                                <th>contacto</th>
+                                <th>email</th>
+                                <th></th> <!-- solo icono acciones -->
+                            </tr>
+                        </thead>
+                        <tbody id="lista-pacientes">
+                            <tr>
+                                <td colspan="6" class="mensaje-carga">
+                                    <span class="spinner"></span> cargando...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- no hay acciones extra, solo lo esencial -->
+            </section>
+        </div>
+    </div>
+
+    <script src="../js/pacientes.js"></script>
+</body>
+</html>

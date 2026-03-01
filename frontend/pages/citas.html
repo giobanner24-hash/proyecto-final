@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospitalar · citas</title>
+    <link rel="stylesheet" href="../cit.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-citas">
+        <header class="nav-header">
+            <a href="../index.html" class="back-simple">
+                <span class="back-arrow">←</span>
+                <span>volver al inicio</span>
+            </a>
+            <div class="logo-mini">
+                <span>🏥</span>
+                <span>Hospital<span class="light">ar</span></span>
+            </div>
+        </header>
+
+        <!-- título principal -->
+        <div class="titulo-seccion">
+            <h2>📅 citas</h2>
+            <p class="subtitulo">gestión simple · salud completa</p>
+        </div>
+
+        <!-- contenedor principal -->
+        <div class="contenedor-panel">
+            <!-- formulario de registro -->
+            <section class="panel registro">
+                <div class="panel-header">
+                    <span class="panel-icon">📝</span>
+                    <h3>registrar nueva cita</h3>
+                </div>
+
+                <form id="form-cita" class="form-simple">
+                    <div class="campo">
+                        <label>
+                            <span class="etiqueta">👤 paciente <span class="requerido">*</span></span>
+                            <select id="nss" required>
+                                <option value="">Seleccione un paciente</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="campo">
+                        <label>
+                            <span class="etiqueta">👨‍⚕️ doctor <span class="requerido">*</span></span>
+                            <select id="numero_cedula" required>
+                                <option value="">Seleccione un doctor</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="fila-doble">
+                        <div class="campo">
+                            <label>
+                                <span class="etiqueta">📅 fecha <span class="requerido">*</span></span>
+                                <input type="date" id="fecha" required>
+                            </label>
+                        </div>
+                        <div class="campo">
+                            <label>
+                                <span class="etiqueta">⏰ hora <span class="requerido">*</span></span>
+                                <input type="time" id="hora" required>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label>
+                            <span class="etiqueta">📊 estado</span>
+                            <select id="estado">
+                                <option value="pendiente">Pendiente</option>
+                                <option value="confirmada">Confirmada</option>
+                                <option value="cancelada">Cancelada</option>
+                                <option value="completada">Completada</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="acciones-form">
+                        <button type="reset" class="btn-secundario">
+                            <span>🔄</span> limpiar
+                        </button>
+                        <button type="submit" class="btn-principal">
+                            <span>💾</span> guardar cita
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- filtros y listado -->
+            <section class="panel lista">
+                <div class="panel-header">
+                    <span class="panel-icon">🔍</span>
+                    <h3>filtrar citas</h3>
+                </div>
+
+                <!-- filtros compactos -->
+                <div class="filtros-grid">
+                    <div class="filtro-item">
+                        <span class="filtro-label">📅 por fecha</span>
+                        <div class="filtro-input-group">
+                            <input type="date" id="filtro-fecha" class="filtro-input">
+                            <button onclick="filtrarPorFecha()" class="btn-filtro">buscar</button>
+                        </div>
+                    </div>
+
+                    <div class="filtro-item">
+                        <span class="filtro-label">📊 por estado</span>
+                        <div class="filtro-input-group">
+                            <select id="filtro-estado" class="filtro-select">
+                                <option value="">Todos</option>
+                                <option value="pendiente">Pendiente</option>
+                                <option value="confirmada">Confirmada</option>
+                                <option value="cancelada">Cancelada</option>
+                                <option value="completada">Completada</option>
+                            </select>
+                            <button onclick="filtrarPorEstado()" class="btn-filtro">buscar</button>
+                        </div>
+                    </div>
+
+                    <div class="filtro-acciones">
+                        <button onclick="cargarCitas()" class="btn-ver-todos">
+                            👁️ ver todas
+                        </button>
+                        <button onclick="cargarCitasProximas()" class="btn-ver-todos">
+                            📅 próximas
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tabla-mini-header">
+                    <span class="tabla-titulo">📋 lista de citas</span>
+                    <span class="contador" id="total-citas">0</span>
+                </div>
+
+                <div class="tabla-wrapper">
+                    <table id="tabla-citas" class="tabla-citas">
+                        <thead>
+                            <tr>
+                                <th>id</th>
+                                <th>paciente</th>
+                                <th>doctor</th>
+                                <th>fecha</th>
+                                <th>hora</th>
+                                <th>estado</th>
+                                <th>acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista-citas">
+                            <tr>
+                                <td colspan="7" class="mensaje-carga">
+                                    <span class="spinner"></span> cargando citas...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="../js/citas.js"></script>
+</body>
+</html>

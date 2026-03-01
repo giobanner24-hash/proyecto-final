@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospitalar · historial</title>
+    
+    <link rel="stylesheet" href="../his.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-historial">
+        <!-- header con navegación de regreso -->
+        <header class="nav-header">
+            <a href="../index.html" class="back-simple">
+                <span class="back-arrow">←</span>
+                <span>volver al inicio</span>
+            </a>
+            <div class="logo-mini">
+                <span>🏥</span>
+                <span>Hospital<span class="light">ar</span></span>
+            </div>
+        </header>
+
+        <!-- título principal -->
+        <div class="titulo-seccion">
+            <h2>📋 historial médico</h2>
+            <p class="subtitulo">gestión simple · salud completa</p>
+        </div>
+
+        <!-- contenedor principal -->
+        <div class="contenedor-panel">
+            <!-- formulario de registro -->
+            <section class="panel registro">
+                <div class="panel-header">
+                    <span class="panel-icon">📝</span>
+                    <h3>nuevo registro en historial</h3>
+                </div>
+
+                <form id="form-historial" class="form-simple">
+                    <div class="campo">
+                        <label>
+                            <span class="etiqueta">👤 paciente <span class="requerido">*</span></span>
+                            <select id="nss" required>
+                                <option value="">Seleccione un paciente</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="campo">
+                        <label>
+                            <span class="etiqueta">📅 fecha</span>
+                            <input type="date" id="fecha">
+                        </label>
+                    </div>
+
+                    <div class="campo">
+                        <label>
+                            <span class="etiqueta">📝 descripción / diagnóstico</span>
+                            <textarea id="descripcion" rows="3" placeholder="Describa el diagnóstico o motivo de consulta"></textarea>
+                        </label>
+                    </div>
+
+                    <div class="campo">
+                        <label>
+                            <span class="etiqueta">💊 receta / tratamiento</span>
+                            <textarea id="receta" rows="3" placeholder="Indique el tratamiento o receta"></textarea>
+                        </label>
+                    </div>
+
+                    <div class="campo">
+                        <label>
+                            <span class="etiqueta">💊 medicamentos recetados</span>
+                            <input type="text" id="medicina" placeholder="Ej: Paracetamol 500mg, Ibuprofeno...">
+                        </label>
+                    </div>
+
+                    <div class="acciones-form">
+                        <button type="reset" class="btn-secundario">
+                            <span>🔄</span> limpiar
+                        </button>
+                        <button type="submit" class="btn-principal">
+                            <span>💾</span> guardar registro
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- búsqueda y listado -->
+            <section class="panel lista">
+                <div class="panel-header">
+                    <span class="panel-icon">🔍</span>
+                    <h3>buscar en historial</h3>
+                </div>
+
+                <!-- buscador general -->
+                <div class="buscador-compacto">
+                    <div class="busqueda-input">
+                        <span class="buscar-icon">🔍</span>
+                        <input type="text" id="buscar-historial" placeholder="paciente, descripción, receta o medicamento...">
+                        <button onclick="buscarHistorial()" class="btn-buscar">buscar</button>
+                    </div>
+                    <button onclick="cargarHistorial()" class="btn-ver-todos">
+                        👁️ ver todos
+                    </button>
+                </div>
+
+                <!-- selector de estadísticas -->
+                <div class="estadisticas-selector">
+                    <span class="estadisticas-label">📊 estadísticas por paciente</span>
+                    <div class="estadisticas-input-group">
+                        <select id="nss-estadisticas" class="estadisticas-select">
+                            <option value="">Seleccione un paciente</option>
+                        </select>
+                        <button onclick="verEstadisticas()" class="btn-estadisticas">
+                            ver estadísticas
+                        </button>
+                    </div>
+                </div>
+
+                <!-- contenedor de estadísticas (oculto por defecto) -->
+                <div id="estadisticas-container" class="estadisticas-container" style="display: none;">
+                    <div class="estadisticas-header">
+                        <span class="estadisticas-icon">📊</span>
+                        <h4>estadísticas del paciente</h4>
+                    </div>
+                    <div id="estadisticas-content" class="estadisticas-content"></div>
+                </div>
+
+                <div class="tabla-mini-header">
+                    <span class="tabla-titulo">📋 historial completo</span>
+                    <span class="contador" id="total-registros">0</span>
+                </div>
+
+                <div class="tabla-wrapper">
+                    <table id="tabla-historial" class="tabla-historial">
+                        <thead>
+                            <tr>
+                                <th>id</th>
+                                <th>paciente</th>
+                                <th>fecha</th>
+                                <th>descripción</th>
+                                <th>receta</th>
+                                <th>medicamentos</th>
+                                <th>acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista-historial">
+                            <tr>
+                                <td colspan="7" class="mensaje-carga">
+                                    <span class="spinner"></span> cargando historial...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="../js/historial.js"></script>
+</body>
+</html>

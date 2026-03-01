@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospitalar · doctores</title>
+    <!-- CSS específico -->
+    <link rel="stylesheet" href="../doc.css">
+    <!-- fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-doctores">
+        <!-- header con navegación de regreso -->
+        <header class="nav-header">
+            <a href="../index.html" class="back-simple">
+                <span class="back-arrow">←</span>
+                <span>volver al inicio</span>
+            </a>
+            <div class="logo-mini">
+                <span>🏥</span>
+                <span>Hospital<span class="light">ar</span></span>
+            </div>
+        </header>
+
+        <!-- título principal -->
+        <div class="titulo-seccion">
+            <h2>👨‍⚕️ doctores</h2>
+            <p class="subtitulo">gestión simple · salud completa</p>
+        </div>
+
+        <!-- contenedor de dos columnas -->
+        <div class="contenedor-panel">
+            <!-- formulario de registro -->
+            <section class="panel registro">
+                <div class="panel-header">
+                    <span class="panel-icon">📝</span>
+                    <h3>registrar nuevo doctor</h3>
+                </div>
+
+                <form id="form-doctor" class="form-simple">
+                    <div class="campo">
+                        <label>
+                            <span class="etiqueta">🆔 número de cédula <span class="requerido">*</span></span>
+                            <input type="text" id="numero_cedula" required placeholder="Ingrese el número de cédula">
+                        </label>
+                    </div>
+
+                    <div class="fila-doble">
+                        <div class="campo">
+                            <label>
+                                <span class="etiqueta">👤 nombre <span class="requerido">*</span></span>
+                                <input type="text" id="nombre" required placeholder="Ingrese el nombre">
+                            </label>
+                        </div>
+                        <div class="campo">
+                            <label>
+                                <span class="etiqueta">👥 apellidos <span class="requerido">*</span></span>
+                                <input type="text" id="apellidos" required placeholder="Ingrese los apellidos">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label>
+                            <span class="etiqueta">🔬 especialidad <span class="requerido">*</span></span>
+                            <select id="especialidad" required>
+                                <option value="" disabled selected>-- Seleccione una especialidad --</option>
+                                <option value="cardiologia">❤️ Cardiología</option>
+                                <option value="pediatria">🧸 Pediatría</option>
+                                <option value="dermatologia">🧴 Dermatología</option>
+                                <option value="ginecologia">🌸 Ginecología</option>
+                                <option value="traumatologia">🦴 Traumatología</option>
+                                <option value="neurologia">🧠 Neurología</option>
+                                <option value="oftalmologia">👁️ Oftalmología</option>
+                                <option value="odontologia">🦷 Odontología</option>
+                                <option value="psiquiatria">🧘 Psiquiatría</option>
+                                <option value="medicina_general">🏥 Medicina General</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="fila-doble">
+                        <div class="campo">
+                            <label>
+                                <span class="etiqueta">📞 teléfono</span>
+                                <input type="tel" id="telefono" placeholder="123-456-7890">
+                            </label>
+                        </div>
+                        <div class="campo">
+                            <label>
+                                <span class="etiqueta">📧 correo electrónico</span>
+                                <input type="email" id="correo" placeholder="correo@ejemplo.com">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="acciones-form">
+                        <button type="reset" class="btn-secundario">
+                            <span>🔄</span> limpiar
+                        </button>
+                        <button type="submit" class="btn-principal">
+                            <span>💾</span> guardar doctor
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- búsqueda y listado -->
+            <section class="panel lista">
+                <div class="panel-header">
+                    <span class="panel-icon">🔍</span>
+                    <h3>buscar doctores</h3>
+                </div>
+
+                <div class="buscador-compacto">
+                    <div class="busqueda-input">
+                        <span class="buscar-icon">🔍</span>
+                        <input type="text" id="buscar-doctor" placeholder="nombre, apellidos o cédula...">
+                        <button onclick="buscarDoctores()" class="btn-buscar">buscar</button>
+                    </div>
+                    <button onclick="cargarDoctores()" class="btn-ver-todos">
+                        👁️ ver todos
+                    </button>
+                </div>
+
+                <div class="tabla-mini-header">
+                    <span class="tabla-titulo">📋 lista de doctores</span>
+                    <span class="contador" id="total-doctores">0</span>
+                </div>
+
+                <div class="tabla-wrapper">
+                    <table id="tabla-doctores" class="tabla-doctores">
+                        <thead>
+                            <tr>
+                                <th>cédula</th>
+                                <th>nombre</th>
+                                <th>apellidos</th>
+                                <th>especialidad</th>
+                                <th>teléfono</th>
+                                <th>correo</th>
+                                <th>acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista-doctores">
+                            <tr>
+                                <td colspan="7" class="mensaje-carga">
+                                    <span class="spinner"></span> cargando doctores...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="../js/doctores.js"></script>
+</body>
+</html>

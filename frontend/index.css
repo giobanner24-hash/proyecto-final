@@ -1,0 +1,184 @@
+/* index.css — minimalista con estilo, esencia de "gestión simple, salud completa" */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f7fc;
+    color: #1e293b;
+    line-height: 1.4;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.app {
+    width: 100%;
+    max-width: 1300px;
+    padding: 1.8rem 2.5rem;
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(2px);
+    border-radius: 0;  /* recto, sin curvas — minimalismo moderno */
+    box-shadow: none;
+}
+
+/* HEADER limpio */
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem 2rem;
+    margin-bottom: 3.5rem;
+    border-bottom: 1px solid #dde3ed;
+    padding-bottom: 1.25rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    font-size: 1.9rem;
+    letter-spacing: -0.02em;
+}
+
+.emoji-logo {
+    font-size: 2.2rem;
+    filter: drop-shadow(0 2px 4px rgba(0,100,200,0.1));
+}
+
+.brand {
+    color: #1e293b;
+}
+
+.light {
+    font-weight: 300;
+    color: #2979ff;
+}
+
+/* navegación minimal: solo lo esencial */
+.nav {
+    display: flex;
+    gap: 0.2rem;
+    flex-wrap: wrap;
+}
+
+.nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.3rem;
+    border-radius: 40px;  /* ligeramente redondeado para contraste suave */
+    background: transparent;
+    color: #334155;
+    font-weight: 500;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, transform 0.1s;
+    border: 1px solid transparent;
+}
+
+.nav-item span {
+    font-size: 0.95rem;
+}
+
+.nav-item:hover {
+    background: #ffffff;
+    border-color: #cfddee;
+    color: #0f2b4b;
+    box-shadow: 0 2px 6px rgba(0,60,130,0.06);
+    transform: translateY(-1px);
+}
+
+.nav-item:active {
+    background: #eaf1fd;
+    transform: translateY(1px);
+}
+
+/* HERO: el eslogan es el corazón */
+.hero {
+    text-align: center;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 1rem 0 3rem;
+}
+
+.slogan {
+    font-size: clamp(2.4rem, 8vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #1e2b3c;
+    margin-bottom: 1rem;
+}
+
+.accent {
+    font-weight: 600;
+    color: #2979ff;
+    background: linear-gradient(145deg, #2979ff, #4f9eff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.meta {
+    color: #5d6f85;
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 3rem;
+    border-bottom: 1px dashed #b7c9e0;
+    display: inline-block;
+    padding-bottom: 0.5rem;
+}
+
+/* estadísticas ultra sutiles, sin cajas */
+.stats-mini {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem 3.5rem;
+    margin-top: 2.8rem;
+    color: #2b3d55;
+}
+
+.stat {
+    font-size: 1.25rem;
+    font-weight: 400;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    border-right: 1px solid #ced9e9;
+    padding-right: 2.8rem;
+}
+
+.stat:last-child {
+    border-right: none;
+    padding-right: 0;
+}
+
+.num {
+    font-size: 2.2rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    background: rgba(41, 121, 255, 0.06);
+    padding: 0 0.2rem;
+    border-radius: 12px;
+}
+
+/* responsivo: si el ancho es pequeño, quitar bordes derechos */
+@media (max-width: 550px) {
+    .app { padding: 1rem 1.5rem; }
+    .top { flex-direction: column; align-items: start; }
+    .nav { justify-content: center; width: 100%; }
+    .stats-mini { gap: 1.5rem; }
+    .stat { border-right: none; padding-right: 0; }
+}

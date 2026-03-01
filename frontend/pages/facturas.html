@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospitalar · facturación</title>
+    
+    <link rel="stylesheet" href="../fac.css">
+ 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-facturas">
+       
+        <header class="nav-header">
+            <a href="../index.html" class="back-simple">
+                <span class="back-arrow">←</span>
+                <span>volver al inicio</span>
+            </a>
+            <div class="logo-mini">
+                <span>🏥</span>
+                <span>Hospital<span class="light">ar</span></span>
+            </div>
+        </header>
+
+        <!-- título principal -->
+        <div class="titulo-seccion">
+            <h2>💰 facturación</h2>
+            <p class="subtitulo">gestión simple · salud completa</p>
+        </div>
+
+        <!-- panel de estadísticas minimalista -->
+        <div class="stats-grid">
+            <div class="stat-card stat-total">
+                <span class="stat-label">total facturas</span>
+                <span class="stat-value" id="stats-total">0</span>
+            </div>
+            <div class="stat-card stat-pagado">
+                <span class="stat-label">pagado</span>
+                <span class="stat-value" id="stats-pagado">$0</span>
+            </div>
+            <div class="stat-card stat-pendiente">
+                <span class="stat-label">pendiente</span>
+                <span class="stat-value" id="stats-pendiente">$0</span>
+            </div>
+            <div class="stat-card stat-vencidas">
+                <span class="stat-label">vencidas</span>
+                <span class="stat-value" id="stats-vencidas">0</span>
+            </div>
+        </div>
+
+        <!-- contenedor principal -->
+        <div class="contenedor-panel">
+            <!-- formulario de registro -->
+            <section class="panel registro">
+                <div class="panel-header">
+                    <span class="panel-icon">📝</span>
+                    <h3>registrar nueva factura</h3>
+                </div>
+
+                <form id="form-factura" class="form-simple">
+                    <div class="campo">
+                        <label>
+                            <span class="etiqueta">👤 paciente <span class="requerido">*</span></span>
+                            <select id="nss" required>
+                                <option value="">Seleccione un paciente</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="campo">
+                        <label>
+                            <span class="etiqueta">📅 fecha</span>
+                            <input type="date" id="fecha">
+                        </label>
+                    </div>
+
+                    <div class="campo">
+                        <label>
+                            <span class="etiqueta">💰 monto ($) <span class="requerido">*</span></span>
+                            <input type="number" id="monto" step="0.01" min="0.01" required placeholder="0.00">
+                        </label>
+                    </div>
+
+                    <div class="campo">
+                        <label>
+                            <span class="etiqueta">📊 estado</span>
+                            <select id="estado">
+                                <option value="pendiente">Pendiente</option>
+                                <option value="pagada">Pagada</option>
+                                <option value="vencida">Vencida</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="acciones-form">
+                        <button type="reset" class="btn-secundario">
+                            <span>🔄</span> limpiar
+                        </button>
+                        <button type="submit" class="btn-principal">
+                            <span>💾</span> guardar factura
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- filtros y listado -->
+            <section class="panel lista">
+                <div class="panel-header">
+                    <span class="panel-icon">🔍</span>
+                    <h3>filtrar facturas</h3>
+                </div>
+
+                <!-- filtros en grid compacto -->
+                <div class="filtros-grid">
+                    <!-- filtro por estado -->
+                    <div class="filtro-item">
+                        <span class="filtro-label">📊 por estado</span>
+                        <div class="filtro-input-group">
+                            <select id="filtro-estado" class="filtro-select">
+                                <option value="">Todos</option>
+                                <option value="pagada">Pagadas</option>
+                                <option value="pendiente">Pendientes</option>
+                                <option value="vencida">Vencidas</option>
+                            </select>
+                            <button onclick="filtrarPorEstado()" class="btn-filtro">buscar</button>
+                        </div>
+                    </div>
+
+                    <!-- filtro por paciente -->
+                    <div class="filtro-item">
+                        <span class="filtro-label">👤 por paciente</span>
+                        <div class="filtro-input-group">
+                            <select id="filtro-paciente" class="filtro-select">
+                                <option value="">Todos los pacientes</option>
+                            </select>
+                            <button onclick="filtrarPorPaciente()" class="btn-filtro">buscar</button>
+                        </div>
+                    </div>
+
+                    <!-- filtro por rango de fechas -->
+                    <div class="filtro-item">
+                        <span class="filtro-label">📅 por fechas</span>
+                        <div class="filtro-fechas-group">
+                            <input type="date" id="fecha-inicio" class="filtro-fecha" placeholder="Inicio">
+                            <span class="filtro-separador">→</span>
+                            <input type="date" id="fecha-fin" class="filtro-fecha" placeholder="Fin">
+                            <button onclick="filtrarPorRangoFechas()" class="btn-filtro-fechas">buscar</button>
+                        </div>
+                    </div>
+
+                    <!-- acciones rápidas -->
+                    <div class="filtro-acciones">
+                        <button onclick="cargarFacturas()" class="btn-ver-todos">
+                            👁️ ver todas
+                        </button>
+                        <button onclick="cargarVencidas()" class="btn-ver-todos btn-warning">
+                            ⚠️ ver vencidas
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tabla-mini-header">
+                    <span class="tabla-titulo">📋 lista de facturas</span>
+                    <span class="contador" id="total-facturas">0</span>
+                </div>
+
+                <div class="tabla-wrapper">
+                    <table id="tabla-facturas" class="tabla-facturas">
+                        <thead>
+                            <tr>
+                                <th>id</th>
+                                <th>paciente</th>
+                                <th>fecha</th>
+                                <th>monto</th>
+                                <th>estado</th>
+                                <th>acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista-facturas">
+                            <tr>
+                                <td colspan="6" class="mensaje-carga">
+                                    <span class="spinner"></span> cargando facturas...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="../js/facturas.js"></script>
+</body>
+</html>

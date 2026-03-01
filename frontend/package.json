@@ -1,0 +1,19 @@
+{
+  "name": "hospitalar-frontend",
+  "version": "1.0.0",
+  "description": "Sistema de Gestión Hospitalaria",
+  "main": "main.js",
+  "scripts": {
+    "start": "concurrently \"npm run dev --prefix ../backend\" \"electron .\"",
+    "start:simple": "electron .",
+    "dev:backend": "cd ../backend && npm run dev",
+    "install:all": "npm install && cd ../backend && npm install"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "concurrently": "^8.2.0"
+  }
+}
